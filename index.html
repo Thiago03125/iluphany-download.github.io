@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iluphany Launcher – Instalador</title>
+
+  <!-- Fuente moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+        .img{
+        width: 62px;
+        height: auto;
+    }
+    :root {
+      --bg: #0b0b0b;
+      --bg-soft: #121212;
+      --yellow: #f2c200;
+      --yellow-soft: #e6b800;
+      --text: #f5f5f5;
+      --text-muted: #b5b5b5;
+      --border: rgba(255,255,255,0.08);
+      --radius: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+
+
+    body {
+      background: radial-gradient(circle at top, #141414, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ====== NAV ====== */
+    header {
+      padding: 24px 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+header h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+
+    header h1 span {
+      color: var(--yellow);
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 28px;
+      font-size: 0.95rem;
+      transition: color .2s;
+    }
+
+    nav a:hover {
+      color: var(--yellow);
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 64px;
+      padding: 96px 64px;
+      align-items: center;
+    }
+
+    .hero-text h2 {
+      font-size: 3.2rem;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .hero-text h2 span {
+      color: var(--yellow);
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all .25s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--yellow), var(--yellow-soft));
+      color: #000;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(242,194,0,0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgba(242,194,0,0.35);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: transparent;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    /* ====== MOCKUP ====== */
+    .mockup {
+      background: linear-gradient(180deg, #1a1a1a, #0f0f0f);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 24px;
+      box-shadow: 0 40px 120px rgba(0,0,0,0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mockup::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(242,194,0,0.08), transparent);
+      transform: translateX(-100%);
+      animation: shine 6s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%); }
+      50% { transform: translateX(100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .mockup h3 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .mockup p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .progress {
+      width: 100%;
+      height: 10px;
+      background: #1f1f1f;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 65%;
+      background: linear-gradient(90deg, var(--yellow), var(--yellow-soft));
+      border-radius: 999px;
+      animation: load 4s infinite ease-in-out;
+    }
+
+    @keyframes load {
+      0% { width: 10%; }
+      50% { width: 80%; }
+      100% { width: 10%; }
+    }
+
+    /* ====== INFO ====== */
+    section#about {
+      padding: 96px 64px;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .card {
+      background: #0f0f0f;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: transform .25s ease, border .25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--yellow);
+    }
+
+    .card h4 {
+      margin-bottom: 12px;
+      color: var(--yellow);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      padding: 32px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 64px 32px;
+      }
+
+      header {
+        padding: 20px 32px;
+      }
+
+      section#about {
+        padding: 64px 32px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ILUPHANY<span>STUDIOS</span> <img src="resources/images/iluphany icono.png" alt="is" class="img"></h1>
+    <nav>
+      <a href="#about">¿Qué es?</a>
+      <a href="#download">Descargar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="download">
+      <div class="hero-text">
+        <h2>Instalador oficial del <span>Iluphany Launcher</span></h2>
+        <p>
+          Una experiencia moderna, limpia y potente para gestionar y ejecutar proyectos de iluphany studios.
+        </p>
+
+        <div class="buttons">
+          <a class="btn btn-primary" href="https://github.com/Thiago03125/downloadera/releases/download/v1.0/Iluphany.Launcher-1.0.0.exe" download>
+            ⬇ Descargar instalador
+          </a>
+          <a class="btn btn-secondary" href="#about">
+            Saber más
+          </a>
+        </div>
+      </div>
+
+      <div class="mockup">
+        <h3>Iluphany Launcher – Instalando</h3>
+        <p>Preparando archivos, configurando entorno y optimizando recursos…</p>
+        <div class="progress"><span></span></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="about-grid">
+        <div class="card">
+          <h4>¿Qué es Iluphany Launcher?</h4>
+          <p>
+            Es un launcher desarrollado por Iluphany Studio que permite descargar, actualizar y ejecutar minecraft con mods personalizados
+            de forma centralizada, segura y eficiente.
+          </p>
+        </div>
+
+        <div class="card">
+          <h4>Diseño & Experiencia</h4>
+          <p>
+            Interfaz oscura con acentos amarillos, animaciones suaves y un enfoque minimalista para que nada distraiga al usuario
+            de lo importante una experiencia unica y espectacular.
+          </p>
+        </div>
+
+        <div class="card">
+          <h4>Hecho por Iluphany Studio</h4>
+          <p>
+            Un estudio enfocado en crear experiencias visuales y técnicas modernas, cuidando cada detalle desde el diseño hasta
+            el rendimiento.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Iluphany Studio — Todos los derechos reservados
+  </footer>
+
+</body>
+</html>
